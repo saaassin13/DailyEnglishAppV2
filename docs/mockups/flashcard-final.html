@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>闪卡 - 最终版</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex; justify-content: center;
+      padding: 20px; gap: 16px; flex-wrap: wrap;
+    }
+    .phone {
+      width: 375px; height: 812px;
+      background: #fff; border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      overflow: hidden; border: 8px solid #1a1a1a;
+      position: relative;
+    }
+    .notch { width: 150px; height: 28px; background: #1a1a1a; border-radius: 0 0 20px 20px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2; }
+    .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 12px; font-weight: 600; }
+    .label { text-align: center; padding: 6px; background: #f0f0f0; font-size: 11px; color: #666; font-weight: 600; }
+    .screen { height: calc(100% - 44px); display: flex; flex-direction: column; }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; }
+    .back-btn { font-size: 18px; color: #4A90D9; }
+    .progress-text { font-size: 14px; color: #666; }
+    .top-actions { display: flex; gap: 14px; font-size: 18px; }
+    .top-action { cursor: pointer; }
+
+    .learn-progress { height: 3px; background: #f0f0f0; margin: 0 20px 0; }
+    .learn-progress-fill { height: 100%; background: #4A90D9; width: 35%; border-radius: 2px; }
+
+    /* State 1: Before flip - word centered */
+    .flip-area {
+      flex: 1;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+    }
+    .word-centered {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+    .word-centered .word-text {
+      font-size: 36px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px;
+    }
+    .word-centered .phonetic-row {
+      display: flex; gap: 12px; align-items: center; margin-bottom: 4px;
+    }
+    .word-centered .phonetic { font-size: 15px; color: #999; font-style: italic; }
+    .word-centered .pos-tag {
+      background: #E3F2FD; color: #1565C0; padding: 3px 10px;
+      border-radius: 8px; font-size: 12px; margin-top: 8px;
+    }
+    .tap-hint { text-align: center; padding: 16px; font-size: 13px; color: #ccc; }
+
+    /* State 2: After flip - compact layout */
+    .flip-area.flipped .word-centered {
+      flex: 0;
+      padding: 8px 20px;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    .flip-area.flipped .word-centered .word-text { font-size: 26px; }
+    .flip-area.flipped .word-centered .phonetic-row { display: none; }
+    .flip-area.flipped .word-centered .pos-tag { margin-top: 0; }
+    .flip-area.flipped .tap-hint { display: none; }
+
+    .detail-area {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+    .flip-area.flipped .detail-area {
+      max-height: 500px; opacity: 1;
+      flex: 1; overflow-y: auto;
+      padding: 0 20px 20px;
+    }
+
+    .divider { height: 1px; background: #f0f0f0; margin: 8px 0; }
+    .meaning-block { margin-bottom: 8px; }
+    .meaning-row { font-size: 15px; color: #1a1a1a; line-height: 1.6; }
+    .meaning-pos { font-size: 12px; color: #4A90D9; font-weight: 500; }
+    .meaning-en { font-size: 13px; color: #888; margin-top: 2px; }
+
+    .section-title { font-size: 11px; color: #bbb; font-weight: 500; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .example-item { margin-bottom: 6px; }
+    .example-en { font-size: 13px; color: #333; line-height: 1.5; }
+    .example-cn { font-size: 12px; color: #999; }
+    .syno-row { font-size: 12px; color: #666; margin-bottom: 2px; }
+    .syno-pos { font-weight: 500; color: #4A90D9; }
+    .syno-words { color: #888; }
+    .phrase-item { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+    .phrase-en { color: #333; font-weight: 500; }
+    .phrase-cn { color: #999; }
+
+    .bottom-actions {
+      padding: 12px 20px 36px;
+      display: flex; gap: 10px;
+      background: #fff; border-top: 1px solid #f5f5f5;
+    }
+    .btn { flex: 1; padding: 13px; border-radius: 12px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-forget { background: #FFF3E0; color: #E65100; }
+    .btn-familiar { background: #E3F2FD; color: #1565C0; }
+    .btn-remember { background: #E8F5E9; color: #2E7D32; }
+  </style>
+</head>
+<body>
+
+  <!-- State 1: Before flip -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>  </span></div>
+    <div class="label">— 闪卡：未翻开 —</div>
+    <div class="screen">
+      <div class="top-bar">
+        <div class="back-btn">←</div>
+        <div class="progress-text">7 / 20</div>
+        <div class="top-actions">
+          <div class="top-action"> </div>
+          <div class="top-action">⭐</div>
+        </div>
+      </div>
+      <div class="learn-progress"><div class="learn-progress-fill"></div></div>
+      <div class="flip-area" id="card1">
+        <div class="word-centered">
+          <div class="word-text">conspicuous</div>
+          <div class="phonetic-row">
+            <div class="phonetic">美 /kənˈspɪkjuəs/</div>
+            <div class="phonetic">英 /kənˈspɪkjʊəs/</div>
+            <div style="font-size:16px; cursor:pointer;">🔊</div>
+          </div>
+          <div class="pos-tag">adj.</div>
+        </div>
+        <div class="detail-area">
+          <div class="divider"></div>
+          <div class="meaning-block">
+            <div class="meaning-row"><span class="meaning-pos">adj.</span> 明显的；显眼的；惹人注目的</div>
+            <div class="meaning-en">easy to see or notice; attracting attention</div>
+          </div>
+          <div class="section-title">例句</div>
+          <div class="example-item">
+            <div class="example-en">The sign was placed in a <b>conspicuous</b> position.</div>
+            <div class="example-cn">标志被放在非常显眼的位置。</div>
+          </div>
+          <div class="example-item">
+            <div class="example-en">She felt <b>conspicuous</b> in her bright red coat.</div>
+            <div class="example-cn">她穿着鲜红色的外套感到很惹眼。</div>
+          </div>
+          <div class="section-title">近义词</div>
+          <div class="syno-row"><span class="syno-pos">adj.</span> <span class="syno-words">obvious, noticeable, striking, prominent</span></div>
+          <div class="section-title">短语</div>
+          <div class="phrase-item"><span class="phrase-en">conspicuous consumption</span><span class="phrase-cn">炫耀性消费</span></div>
+          <div class="phrase-item"><span class="phrase-en">conspicuous by absence</span><span class="phrase-cn">因缺席而引人注目</span></div>
+        </div>
+        <div class="tap-hint">👆 点击查看释义</div>
+      </div>
+      <div class="bottom-actions">
+        <button class="btn btn-forget">❌ 不认识</button>
+        <button class="btn btn-familiar">❓ 模糊</button>
+        <button class="btn btn-remember">✅ 认识</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- State 2: After flip -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>  </span></div>
+    <div class="label">— 闪卡：已翻开 —</div>
+    <div class="screen">
+      <div class="top-bar">
+        <div class="back-btn">←</div>
+        <div class="progress-text">7 / 20</div>
+        <div class="top-actions">
+          <div class="top-action"> </div>
+          <div class="top-action">⭐</div>
+        </div>
+      </div>
+      <div class="learn-progress"><div class="learn-progress-fill"></div></div>
+      <div class="flip-area flipped">
+        <div class="word-centered">
+          <div class="word-text">conspicuous</div>
+          <div class="phonetic-row">
+            <div class="phonetic">美 /kənˈspɪkjuəs/</div>
+            <div class="phonetic">英 /kənˈspɪkjʊəs/</div>
+            <div style="font-size:16px; cursor:pointer;">🔊</div>
+          </div>
+          <div class="pos-tag">adj.</div>
+        </div>
+        <div class="detail-area">
+          <div class="divider"></div>
+          <div class="meaning-block">
+            <div class="meaning-row"><span class="meaning-pos">adj.</span> 明显的；显眼的；惹人注目的</div>
+            <div class="meaning-en">easy to see or notice; attracting attention</div>
+          </div>
+          <div class="section-title">例句</div>
+          <div class="example-item">
+            <div class="example-en">The sign was placed in a <b>conspicuous</b> position.</div>
+            <div class="example-cn">标志被放在非常显眼的位置。</div>
+          </div>
+          <div class="example-item">
+            <div class="example-en">She felt <b>conspicuous</b> in her bright red coat.</div>
+            <div class="example-cn">她穿着鲜红色的外套感到很惹眼。</div>
+          </div>
+          <div class="section-title">近义词</div>
+          <div class="syno-row"><span class="syno-pos">adj.</span> <span class="syno-words">obvious, noticeable, striking, prominent</span></div>
+          <div class="section-title">短语</div>
+          <div class="phrase-item"><span class="phrase-en">conspicuous consumption</span><span class="phrase-cn">炫耀性消费</span></div>
+          <div class="phrase-item"><span class="phrase-en">conspicuous by absence</span><span class="phrase-cn">因缺席而引人注目</span></div>
+        </div>
+      </div>
+      <div class="bottom-actions">
+        <button class="btn btn-forget">❌ 不认识</button>
+        <button class="btn btn-familiar">❓ 模糊</button>
+        <button class="btn btn-remember">✅ 认识</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple click-to-flip demo
+    document.getElementById('card1').addEventListener('click', function() {
+      this.classList.toggle('flipped');
+    });
+  </script>
+</body>
+</html>

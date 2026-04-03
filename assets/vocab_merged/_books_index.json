@@ -1,0 +1,140 @@
+[
+  {
+    "bookId": "BEC",
+    "name": "BEC 商务英语",
+    "category": "商务英语",
+    "totalWords": 2825
+  },
+  {
+    "bookId": "BeiShiGaoZhong",
+    "name": "高中英语(北师大)",
+    "category": "基础教育",
+    "totalWords": 3193
+  },
+  {
+    "bookId": "CET4",
+    "name": "CET-4 核心词汇",
+    "category": "考试词汇",
+    "totalWords": 4544
+  },
+  {
+    "bookId": "CET6",
+    "name": "CET-6 核心词汇",
+    "category": "考试词汇",
+    "totalWords": 3992
+  },
+  {
+    "bookId": "ChuZhong",
+    "name": "初中英语(其他)",
+    "category": "基础教育",
+    "totalWords": 1991
+  },
+  {
+    "bookId": "GMAT",
+    "name": "GMAT 核心词汇",
+    "category": "出国留学",
+    "totalWords": 3312
+  },
+  {
+    "bookId": "GRE",
+    "name": "GRE 核心词汇",
+    "category": "出国留学",
+    "totalWords": 9984
+  },
+  {
+    "bookId": "GaoZhong",
+    "name": "高中英语(其他)",
+    "category": "基础教育",
+    "totalWords": 3753
+  },
+  {
+    "bookId": "IELTS",
+    "name": "雅思核心词汇",
+    "category": "出国留学",
+    "totalWords": 5275
+  },
+  {
+    "bookId": "KaoYan",
+    "name": "考研英语词汇",
+    "category": "考试词汇",
+    "totalWords": 5057
+  },
+  {
+    "bookId": "Level4",
+    "name": "专业四级词汇",
+    "category": "考试词汇",
+    "totalWords": 4340
+  },
+  {
+    "bookId": "Level8",
+    "name": "专业八级词汇",
+    "category": "考试词汇",
+    "totalWords": 12410
+  },
+  {
+    "bookId": "PEPChuZhong7",
+    "name": "初中英语(PEP)七年级",
+    "category": "基础教育",
+    "totalWords": 880
+  },
+  {
+    "bookId": "PEPChuZhong8",
+    "name": "初中英语(PEP)八年级",
+    "category": "基础教育",
+    "totalWords": 878
+  },
+  {
+    "bookId": "PEPChuZhong9",
+    "name": "初中英语(PEP)九年级",
+    "category": "基础教育",
+    "totalWords": 551
+  },
+  {
+    "bookId": "PEPGaoZhong",
+    "name": "高中英语(PEP)",
+    "category": "基础教育",
+    "totalWords": 3538
+  },
+  {
+    "bookId": "PEPXiaoXue3",
+    "name": "小学英语(PEP)三年级",
+    "category": "基础教育",
+    "totalWords": 134
+  },
+  {
+    "bookId": "PEPXiaoXue4",
+    "name": "小学英语(PEP)四年级",
+    "category": "基础教育",
+    "totalWords": 186
+  },
+  {
+    "bookId": "PEPXiaoXue5",
+    "name": "小学英语(PEP)五年级",
+    "category": "基础教育",
+    "totalWords": 283
+  },
+  {
+    "bookId": "PEPXiaoXue6",
+    "name": "小学英语(PEP)六年级",
+    "category": "基础教育",
+    "totalWords": 233
+  },
+  {
+    "bookId": "SAT",
+    "name": "SAT 核心词汇",
+    "category": "出国留学",
+    "totalWords": 4464
+  },
+  {
+    "bookId": "TOEFL",
+    "name": "托福核心词汇",
+    "category": "出国留学",
+    "totalWords": 10377
+  },
+  {
+    "bookId": "WaiYanSheChuZhong",
+    "name": "初中英语(外研社)",
+    "category": "基础教育",
+    "totalWords": 2034
+  }
+]

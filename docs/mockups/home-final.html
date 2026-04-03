@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 - 最终版</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex; justify-content: center;
+      padding: 20px; gap: 16px; flex-wrap: wrap;
+    }
+    .phone {
+      width: 375px; height: 812px;
+      background: #fff; border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      overflow: hidden; border: 8px solid #1a1a1a;
+      position: relative;
+    }
+    .notch { width: 150px; height: 28px; background: #1a1a1a; border-radius: 0 0 20px 20px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2; }
+    .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 12px; font-weight: 600; }
+    .screen { height: calc(100% - 44px - 80px); overflow-y: auto; }
+    .nav { height: 80px; background: #fff; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #f0f0f0; padding-bottom: 20px; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: #999; }
+    .nav-item.active { color: #4A90D9; font-weight: 600; }
+    .nav-icon { font-size: 20px; }
+
+    /* Header */
+    .home-header {
+      padding: 20px 20px 16px;
+      background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+      color: #fff;
+    }
+    .greeting { font-size: 14px; opacity: 0.85; margin-bottom: 4px; }
+    .user-name { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+    .stats-row { display: flex; gap: 10px; }
+    .stat-card { flex: 1; background: rgba(255,255,255,0.15); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-value { font-size: 22px; font-weight: 700; }
+    .stat-label { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+    .section { padding: 16px 20px; }
+    .section-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 10px; }
+
+    /* Two separate progress cards */
+    .plan-cards { display: flex; gap: 10px; }
+    .plan-card { flex: 1; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .plan-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .plan-card-title { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+    .plan-card-count { font-size: 11px; color: #999; }
+    .progress-bar { height: 6px; background: #f0f0f0; border-radius: 3px; margin-bottom: 8px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; }
+    .progress-fill-learn { background: linear-gradient(90deg, #4A90D9, #357ABD); width: 35%; }
+    .progress-fill-review { background: linear-gradient(90deg, #FF9800, #F57C00); width: 67%; }
+    .plan-card-footer { font-size: 12px; color: #999; display: flex; justify-content: space-between; }
+    .plan-btn { display: block; width: 100%; padding: 10px; border-radius: 10px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    .btn-learn { background: #E3F2FD; color: #1565C0; }
+    .btn-review { background: #FFF3E0; color: #E65100; }
+
+    /* Book selector */
+    .book-section { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .book-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .book-current { font-size: 13px; color: #999; }
+    .book-change { font-size: 12px; color: #4A90D9; cursor: pointer; }
+    .book-name { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+    .book-info { font-size: 12px; color: #999; }
+    .book-progress { display: flex; gap: 8px; margin-top: 10px; }
+    .book-tag { padding: 3px 8px; border-radius: 6px; font-size: 11px; }
+    .tag-total { background: #f5f5f5; color: #666; }
+    .tag-learned { background: #E8F5E9; color: #2E7D32; }
+    .tag-remain { background: #E3F2FD; color: #1565C0; }
+
+    /* Quick actions */
+    .quick-actions { display: flex; gap: 10px; }
+    .quick-card { flex: 1; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; cursor: pointer; }
+    .quick-icon { font-size: 24px; margin-bottom: 8px; }
+    .quick-title { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+    .quick-desc { font-size: 11px; color: #999; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>  </span></div>
+    <div class="screen">
+      <!-- Header -->
+      <div class="home-header">
+        <div class="greeting">Good morning</div>
+        <div class="user-name">今日学习</div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value">156</div>
+            <div class="stat-label">已学单词</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">连续天数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">89%</div>
+            <div class="stat-label">正确率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separate progress cards -->
+      <div class="section">
+        <div class="section-title">今日计划</div>
+        <div class="plan-cards">
+          <div class="plan-card">
+            <div class="plan-card-header">
+              <div class="plan-card-title">  新词学习</div>
+              <div class="plan-card-count">7/20</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill progress-fill-learn"></div></div>
+            <div class="plan-card-footer">
+              <span>剩余 13 个</span>
+              <span>35%</span>
+            </div>
+            <button class="plan-btn btn-learn">继续学习</button>
+          </div>
+          <div class="plan-card">
+            <div class="plan-card-header">
+              <div class="plan-card-title">  复习巩固</div>
+              <div class="plan-card-count">30/45</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill progress-fill-review"></div></div>
+            <div class="plan-card-footer">
+              <span>剩余 15 个</span>
+              <span>67%</span>
+            </div>
+            <button class="plan-btn btn-review">继续复习</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current book -->
+      <div class="section">
+        <div class="section-title">当前词库</div>
+        <div class="book-section">
+          <div class="book-header">
+            <div class="book-current">正在学习</div>
+            <div class="book-change">切换词库 →</div>
+          </div>
+          <div class="book-name">初中英语(PEP)</div>
+          <div class="book-info">共 1,200 词 · 已学 456 词</div>
+          <div class="book-progress">
+            <div class="book-tag tag-total">总 1200</div>
+            <div class="book-tag tag-learned">已学 456</div>
+            <div class="book-tag tag-remain">剩余 744</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="section">
+        <div class="section-title">快捷操作</div>
+        <div class="quick-actions">
+          <div class="quick-card">
+            <div class="quick-icon"> </div>
+            <div class="quick-title">词库浏览</div>
+            <div class="quick-desc">查看所有单词</div>
+          </div>
+          <div class="quick-card">
+            <div class="quick-icon"> </div>
+            <div class="quick-title">学习统计</div>
+            <div class="quick-desc">查看学习报告</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="nav-item active"><div class="nav-icon"> </div>首页</div>
+      <div class="nav-item"><div class="nav-icon"> </div>学习</div>
+      <div class="nav-item"><div class="nav-icon"> </div>词库</div>
+      <div class="nav-item"><div class="nav-icon"> </div>我的</div>
+    </div>
+  </div>
+
+</body>
+</html>

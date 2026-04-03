@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习流程</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex; justify-content: center;
+      padding: 20px; gap: 16px; flex-wrap: wrap;
+    }
+    .phone {
+      width: 375px; min-height: 700px;
+      background: #fff; border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      overflow: hidden; border: 8px solid #1a1a1a;
+      position: relative;
+    }
+    .notch { width: 150px; height: 28px; background: #1a1a1a; border-radius: 0 0 20px 20px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2; }
+    .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 12px; font-weight: 600; }
+    .label { text-align: center; padding: 6px; background: #f0f0f0; font-size: 11px; color: #666; font-weight: 600; }
+    .screen { padding: 0 20px 20px; }
+
+    /* Choice Quiz */
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+    .quiz-progress { font-size: 14px; color: #666; }
+    .quiz-close { font-size: 20px; cursor: pointer; color: #999; }
+    .quiz-bar { height: 4px; background: #f0f0f0; border-radius: 2px; margin-bottom: 20px; }
+    .quiz-bar-fill { height: 100%; background: #4A90D9; width: 50%; border-radius: 2px; }
+
+    .quiz-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); padding: 32px 24px; text-align: center; margin-bottom: 24px; }
+    .quiz-word { font-size: 32px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+    .quiz-phonetic { font-size: 14px; color: #999; font-style: italic; margin-bottom: 4px; }
+    .quiz-pos { display: inline-block; background: #E3F2FD; color: #1565C0; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+    .quiz-prompt { font-size: 13px; color: #bbb; margin-top: 12px; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option { padding: 16px; border-radius: 14px; border: 1.5px solid #e8e8e8; font-size: 15px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 12px; }
+    .option:hover { border-color: #4A90D9; background: #f8fbff; }
+    .option-letter { width: 28px; height: 28px; border-radius: 8px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #666; }
+    .option-text { flex: 1; color: #1a1a1a; }
+
+    .option.correct { border-color: #4CAF50; background: #E8F5E9; }
+    .option.correct .option-letter { background: #4CAF50; color: #fff; }
+    .option.wrong { border-color: #F44336; background: #FFEBEE; }
+    .option.wrong .option-letter { background: #F44336; color: #fff; }
+
+    /* Result feedback */
+    .feedback { padding: 16px; border-radius: 12px; margin-top: 16px; display: none; }
+    .feedback.show { display: block; }
+    .feedback-correct { background: #E8F5E9; color: #2E7D32; }
+    .feedback-wrong { background: #FFEBEE; color: #C62828; }
+    .feedback-text { font-size: 14px; font-weight: 500; }
+    .feedback-detail { font-size: 12px; margin-top: 4px; opacity: 0.8; }
+
+    .next-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: #4A90D9; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 16px; }
+
+    /* Learn Complete */
+    .complete-screen { text-align: center; padding: 60px 20px; }
+    .complete-icon { font-size: 64px; margin-bottom: 20px; }
+    .complete-title { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+    .complete-subtitle { font-size: 14px; color: #888; margin-bottom: 32px; }
+    .complete-stats { display: flex; justify-content: center; gap: 32px; margin-bottom: 32px; }
+    .complete-stat { text-align: center; }
+    .complete-stat-val { font-size: 28px; font-weight: 700; color: #4A90D9; }
+    .complete-stat-label { font-size: 12px; color: #999; margin-top: 4px; }
+    .complete-btn { padding: 14px 40px; border-radius: 14px; border: none; background: #4A90D9; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- Choice Quiz -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>  </span></div>
+    <div class="label">— 选择题模式 —</div>
+    <div class="screen">
+      <div class="quiz-header">
+        <div class="quiz-progress">学习 8/20</div>
+        <div class="quiz-close">✕</div>
+      </div>
+      <div class="quiz-bar"><div class="quiz-bar-fill"></div></div>
+
+      <div class="quiz-card">
+        <div class="quiz-word">conspicuous</div>
+        <div class="quiz-phonetic">/kənˈspɪkjuəs/</div>
+        <div class="quiz-pos">adj.</div>
+        <div class="quiz-prompt">选择正确的释义</div>
+      </div>
+
+      <div class="options">
+        <div class="option">
+          <div class="option-letter">A</div>
+          <div class="option-text">连续的；持续的</div>
+        </div>
+        <div class="option wrong">
+          <div class="option-letter">B</div>
+          <div class="option-text">谨慎的；小心的</div>
+        </div>
+        <div class="option correct">
+          <div class="option-letter">C</div>
+          <div class="option-text">明显的；显眼的</div>
+        </div>
+        <div class="option">
+          <div class="option-letter">D</div>
+          <div class="option-text">复杂的；难懂的</div>
+        </div>
+      </div>
+
+      <div class="feedback show feedback-wrong">
+        <div class="feedback-text">❌ 选错了</div>
+        <div class="feedback-detail">正确答案是 C. 明显的；显眼的</div>
+      </div>
+
+      <button class="next-btn">下一个 →</button>
+    </div>
+  </div>
+
+  <!-- Learn Complete -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>  </span></div>
+    <div class="label">— 学习完成 —</div>
+    <div class="screen">
+      <div class="complete-screen">
+        <div class="complete-icon"> </div>
+        <div class="complete-title">今日新词学习完成！</div>
+        <div class="complete-subtitle">继续保持，明天再来学习新单词吧</div>
+        <div class="complete-stats">
+          <div class="complete-stat">
+            <div class="complete-stat-val">20</div>
+            <div class="complete-stat-label">新学单词</div>
+          </div>
+          <div class="complete-stat">
+            <div class="complete-stat-val">85%</div>
+            <div class="complete-stat-label">正确率</div>
+          </div>
+          <div class="complete-stat">
+            <div class="complete-stat-val">12</div>
+            <div class="complete-stat-label">连续天数</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <button class="complete-btn">去看看复习</button>
+          <button class="complete-btn" style="background:#f5f5f5; color:#666;">返回首页</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

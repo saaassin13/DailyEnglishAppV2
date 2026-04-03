@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>词库分类列表</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex; justify-content: center;
+      padding: 20px; gap: 16px; flex-wrap: wrap;
+    }
+    .phone {
+      width: 375px; height: 812px;
+      background: #fff; border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      overflow: hidden; border: 8px solid #1a1a1a;
+      position: relative;
+    }
+    .notch { width: 150px; height: 28px; background: #1a1a1a; border-radius: 0 0 20px 20px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2; }
+    .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 12px; font-weight: 600; }
+    .screen { height: calc(100% - 44px - 80px); overflow-y: auto; }
+    .nav { height: 80px; background: #fff; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #f0f0f0; padding-bottom: 20px; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: #999; }
+    .nav-item.active { color: #4A90D9; font-weight: 600; }
+    .nav-icon { font-size: 20px; }
+
+    .page-header { padding: 16px 20px 12px; }
+    .page-title { font-size: 22px; font-weight: 700; color: #1a1a1a; }
+    .page-subtitle { font-size: 13px; color: #999; margin-top: 4px; }
+
+    /* Category cards */
+    .cat-section { padding: 0 20px; }
+    .cat-section-title { font-size: 13px; color: #999; font-weight: 500; margin-bottom: 10px; margin-top: 16px; }
+
+    .cat-card {
+      background: #fff; border-radius: 14px; padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px;
+      transition: transform 0.15s;
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .cat-icon.primary { background: #E3F2FD; }
+    .cat-icon.middle { background: #E8F5E9; }
+    .cat-icon.high { background: #FFF3E0; }
+    .cat-icon.cet4 { background: #F3E5F5; }
+    .cat-icon.cet6 { background: #E0F7FA; }
+    .cat-icon.grad { background: #FCE4EC; }
+    .cat-icon.ielts { background: #FFF8E1; }
+    .cat-icon.toefl { background: #E8EAF6; }
+
+    .cat-info { flex: 1; }
+    .cat-name { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .cat-desc { font-size: 12px; color: #999; margin-top: 2px; }
+    .cat-meta { display: flex; gap: 8px; margin-top: 6px; }
+    .cat-tag { padding: 2px 6px; border-radius: 4px; font-size: 10px; }
+    .tag-count { background: #f5f5f5; color: #666; }
+    .tag-progress { background: #E8F5E9; color: #2E7D32; }
+    .tag-active { background: #E3F2FD; color: #1565C0; }
+
+    .cat-arrow { font-size: 16px; color: #ccc; }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: Category list -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>  </span></div>
+    <div class="screen">
+      <div class="page-header">
+        <div class="page-title">词库</div>
+        <div class="page-subtitle">选择一个词库开始学习</div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-section-title">基础教育</div>
+
+        <div class="cat-card">
+          <div class="cat-icon primary"> </div>
+          <div class="cat-info">
+            <div class="cat-name">小学英语</div>
+            <div class="cat-desc">PEP人教版 · 三至六年级</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">600 词</div>
+              <div class="cat-tag tag-progress">已学 580</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+
+        <div class="cat-card" style="border: 1.5px solid #4A90D9;">
+          <div class="cat-icon middle"> </div>
+          <div class="cat-info">
+            <div class="cat-name">初中英语</div>
+            <div class="cat-desc">PEP人教版 · 七至九年级</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">1,200 词</div>
+              <div class="cat-tag tag-active">正在学习</div>
+              <div class="cat-tag tag-progress">已学 456</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon high"> </div>
+          <div class="cat-info">
+            <div class="cat-name">高中英语</div>
+            <div class="cat-desc">课标词汇 · 必修+选修</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">3,500 词</div>
+              <div class="cat-tag tag-progress">未开始</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-section-title">考试词汇</div>
+
+        <div class="cat-card">
+          <div class="cat-icon cet4"> </div>
+          <div class="cat-info">
+            <div class="cat-name">CET-4 核心词汇</div>
+            <div class="cat-desc">大学英语四级</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">4,500 词</div>
+              <div class="cat-tag tag-progress">未开始</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon cet6"> </div>
+          <div class="cat-info">
+            <div class="cat-name">CET-6 核心词汇</div>
+            <div class="cat-desc">大学英语六级</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">6,000 词</div>
+              <div class="cat-tag tag-progress">未开始</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon grad"> </div>
+          <div class="cat-info">
+            <div class="cat-name">考研英语词汇</div>
+            <div class="cat-desc">考研大纲词汇</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">5,500 词</div>
+              <div class="cat-tag tag-progress">未开始</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-section-title">出国留学</div>
+
+        <div class="cat-card">
+          <div class="cat-icon ielts"> </div>
+          <div class="cat-info">
+            <div class="cat-name">雅思核心词汇</div>
+            <div class="cat-desc">IELTS 高频词汇</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">3,000 词</div>
+              <div class="cat-tag tag-progress">未开始</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon toefl"> </div>
+          <div class="cat-info">
+            <div class="cat-name">托福核心词汇</div>
+            <div class="cat-desc">TOEFL 高频词汇</div>
+            <div class="cat-meta">
+              <div class="cat-tag tag-count">4,000 词</div>
+              <div class="cat-tag tag-progress">未开始</div>
+            </div>
+          </div>
+          <div class="cat-arrow">›</div>
+        </div>
+      </div>
+
+      <div style="height: 20px;"></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item"><div class="nav-icon"> </div>首页</div>
+      <div class="nav-item"><div class="nav-icon"> </div>学习</div>
+      <div class="nav-item active"><div class="nav-icon"> </div>词库</div>
+      <div class="nav-item"><div class="nav-icon"> </div>我的</div>
+    </div>
+  </div>
+
+</body>
+</html>
